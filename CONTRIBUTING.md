@@ -28,13 +28,17 @@ lk room join --identity me my-room    # in another terminal
 
 ## Before opening a pull request
 
-CI runs the same three checks:
+CI runs the same checks:
 
 ```sh
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
+cargo deny check      # licenses and security advisories; install with `cargo install cargo-deny`
 ```
+
+Dependabot opens weekly pull requests for dependency updates. The `livekit*` crates are
+grouped into one pull request because they only build when upgraded together.
 
 ## Code style
 

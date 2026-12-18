@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # The livekit crates depend on each other's exact protocol types and must be
+      # upgraded together; separate PRs would each fail to build.
+      livekit:
+        patterns:
+          - "livekit*"
+          - "libwebrtc"
+          - "webrtc-sys"
+      other:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "livekit*"
+          - "libwebrtc"
+          - "webrtc-sys"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

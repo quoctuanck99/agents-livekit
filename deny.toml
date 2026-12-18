@@ -1,0 +1,36 @@
+# Configuration for cargo-deny: https://embarkstudios.github.io/cargo-deny/
+# Run locally with `cargo deny check`.
+
+[graph]
+all-features = true
+
+[advisories]
+# Fail on known vulnerabilities, unmaintained or yanked crates (RustSec database).
+yanked = "deny"
+ignore = [
+    # chrono is unmaintained (not a vulnerability). It comes in through the livekit crates
+    # themselves, so we cannot replace it here. Remove once livekit drops it.
+    { id = "RUSTSEC-2026-0543", reason = "transitive via livekit; no alternative for us" },
+]
+
+[licenses]
+# Permissive licenses, all compatible with distributing this crate under Apache-2.0.
+allow = [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.8
+
+[bans]
+# Several copies of one crate are common in this graph (for example two thiserror major
+# versions via livekit); report them without failing.
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
