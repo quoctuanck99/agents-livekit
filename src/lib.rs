@@ -1,6 +1,7 @@
 //! Build [LiveKit](https://livekit.io) agents in Rust.
 //!
-//! This crate is an unofficial, community project. It is not affiliated with LiveKit.
+//! **Unofficial.** This is a community project, not made, endorsed or supported by
+//! LiveKit, Inc.
 //! It follows the behaviour of the official Python framework,
 //! [`livekit/agents`](https://github.com/livekit/agents), which serves as its reference.
 //!
@@ -9,10 +10,10 @@
 //! how to join the job's room as an agent participant.
 //!
 //! ```no_run
-//! use livekit_agents_rs::{JobContext, Worker, WorkerOptions};
+//! use agents_livekit::{JobContext, Worker, WorkerOptions};
 //!
 //! #[tokio::main]
-//! async fn main() -> Result<(), livekit_agents_rs::Error> {
+//! async fn main() -> Result<(), agents_livekit::Error> {
 //!     let options = WorkerOptions::from_env()?;
 //!     Worker::new(options)
 //!         .run(|ctx: JobContext| async move {

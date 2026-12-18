@@ -11,7 +11,7 @@ Thanks for your interest. Issues, questions and pull requests are all welcome.
 
 ```sh
 git clone <this repository>
-cd livekit-agents-rs
+cd agents-livekit
 cargo build          # the first build downloads a prebuilt WebRTC library
 cargo test
 ```

@@ -11,12 +11,12 @@
 
 use std::time::Duration;
 
+use agents_livekit::{AgentState, JobContext, Worker, WorkerOptions, set_agent_state};
 use livekit::ParticipantKind;
 use livekit::prelude::*;
 use livekit::webrtc::audio_frame::AudioFrame;
 use livekit::webrtc::audio_source::native::NativeAudioSource;
 use livekit::webrtc::audio_source::{AudioSourceOptions, RtcAudioSource};
-use livekit_agents_rs::{AgentState, JobContext, Worker, WorkerOptions, set_agent_state};
 
 const SAMPLE_RATE: u32 = 48_000;
 const CHANNELS: u32 = 1;
@@ -32,12 +32,12 @@ const BEEP_DURATION: Duration = Duration::from_millis(500);
 const BEEP_EVERY: Duration = Duration::from_secs(3);
 
 #[tokio::main]
-async fn main() -> Result<(), livekit_agents_rs::Error> {
+async fn main() -> Result<(), agents_livekit::Error> {
     // Without RUST_LOG, show this crate's logs and silence WebRTC, whose logs are noisy
     // (codec and network-interface warnings that are harmless on a laptop).
     let filter = tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| {
         tracing_subscriber::EnvFilter::new(
-            "error,libwebrtc=off,livekit_agents_rs=info,tone_agent=info",
+            "error,libwebrtc=off,agents_livekit=info,tone_agent=info",
         )
     });
     tracing_subscriber::fmt().with_env_filter(filter).init();
@@ -46,7 +46,7 @@ async fn main() -> Result<(), livekit_agents_rs::Error> {
     Worker::new(options).run(entrypoint).await
 }
 
-async fn entrypoint(ctx: JobContext) -> livekit_agents_rs::Result<()> {
+async fn entrypoint(ctx: JobContext) -> agents_livekit::Result<()> {
     let (room, mut events) = ctx.connect().await?;
     let participant = room.local_participant();
     set_agent_state(&participant, AgentState::Initializing).await?;
@@ -85,7 +85,7 @@ async fn entrypoint(ctx: JobContext) -> livekit_agents_rs::Result<()> {
 }
 
 /// Plays a sine tone, one 10 ms frame at a time.
-async fn play_beep(source: &NativeAudioSource) -> livekit_agents_rs::Result<()> {
+async fn play_beep(source: &NativeAudioSource) -> agents_livekit::Result<()> {
     let samples_per_frame = SAMPLE_RATE / 100;
     let frame_count = BEEP_DURATION.as_millis() / FRAME_DURATION.as_millis();
     let mut sample_index: u32 = 0;

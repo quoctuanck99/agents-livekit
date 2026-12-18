@@ -1,5 +1,5 @@
 [package]
-name = "livekit-agents-rs"
+name = "agents-livekit"
 version = "0.1.0"
 edition = "2024"
 description = "Unofficial Rust framework for building LiveKit agents that speak the LiveKit worker protocol"

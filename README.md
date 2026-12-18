@@ -1,12 +1,16 @@
-# livekit-agents-rs
+# agents-livekit
 
-Build [LiveKit](https://livekit.io) agents in Rust.
+**Unofficial** Rust framework for building [LiveKit](https://livekit.io) agents.
 
-> **Unofficial.** This is a community project, not affiliated with or endorsed by LiveKit.
-> It is early work and its API will change.
+> [!IMPORTANT]
+> This is an **unofficial** community project. It is not made, endorsed or supported by
+> LiveKit, Inc. "LiveKit" is used only to say what this crate works with. For the official
+> agent frameworks, see [`livekit/agents`](https://github.com/livekit/agents) (Python) and
+> [`livekit/agents-js`](https://github.com/livekit/agents-js) (Node.js).
+>
+> The project is at an early stage and its API will change.
 
-LiveKit's official agent framework is [`livekit/agents`](https://github.com/livekit/agents)
-(Python) and its Node.js port. This crate follows the same worker protocol, so a Rust agent
+This crate follows the worker protocol of the official Python framework, so a Rust agent
 fits into an existing LiveKit setup the way a Python agent does:
 
 - **Dispatch.** The worker registers with the server and receives jobs: automatically for
@@ -54,14 +58,14 @@ To dispatch by name instead of to every room, set `LIVEKIT_AGENT_NAME=tone-agent
 ## Writing an agent
 
 ```rust,no_run
-use livekit_agents_rs::{AgentState, JobContext, Worker, WorkerOptions, set_agent_state};
+use agents_livekit::{AgentState, JobContext, Worker, WorkerOptions, set_agent_state};
 
 #[tokio::main]
-async fn main() -> Result<(), livekit_agents_rs::Error> {
+async fn main() -> Result<(), agents_livekit::Error> {
     Worker::new(WorkerOptions::from_env()?).run(entrypoint).await
 }
 
-async fn entrypoint(ctx: JobContext) -> livekit_agents_rs::Result<()> {
+async fn entrypoint(ctx: JobContext) -> agents_livekit::Result<()> {
     let (room, _events) = ctx.connect().await?;
     set_agent_state(&room.local_participant(), AgentState::Listening).await?;
     ctx.shutdown_requested().await;
