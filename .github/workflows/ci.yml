@@ -15,11 +15,13 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Install clang 21
+      - uses: actions/checkout@v5
+      - name: Install build dependencies
+        # webrtc-sys needs clang 21 or later and the glib headers.
         run: |
           wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh
           sudo bash /tmp/llvm.sh 21
+          sudo apt-get install -y --no-install-recommends libglib2.0-dev
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy

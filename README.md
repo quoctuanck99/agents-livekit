@@ -80,7 +80,8 @@ Each job runs in its own tokio task. Keep CPU-heavy work off the async runtime w
 - The `livekit` crate downloads a prebuilt WebRTC library at build time, so the first
   build needs network access and takes a few minutes.
 - On Linux, clang 21 or later, with `CC` and `CXX` pointing at it (GCC and older clang are
-  rejected). See the [Dockerfile](Dockerfile) for one way to install it.
+  rejected), and the glib headers (`libglib2.0-dev` on Debian and Ubuntu). See the
+  [Dockerfile](Dockerfile) and the [CI workflow](.github/workflows/ci.yml).
 
 ## Contributing
 
