@@ -20,9 +20,9 @@ native-tls = ["livekit/native-tls", "tokio-tungstenite/native-tls"]
 
 [dependencies]
 # Keep these in step with each other: `livekit` 0.14 is built on `livekit-protocol` 0.12.
-livekit = "0.14.0"
+livekit = "0.15.0"
 livekit-api = { version = "0.12.2", default-features = false, features = ["access-token"] }
-livekit-protocol = "0.12.0"
+livekit-protocol = "0.13.0"
 prost = "0.14"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tokio-tungstenite = "0.29"
